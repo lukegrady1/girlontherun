@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHeader } from "@/components/PageHeader";
 import { VisitBlock } from "@/components/VisitBlock";
-import { XMark } from "@/components/XMark";
-import { fullAddress, site, visit } from "@/lib/site";
+import { fullAddress, photos, site, visit } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Visit · Hours & Directions",
@@ -28,28 +27,29 @@ export default function VisitPage() {
         eyebrow={`${site.address.city}, New Jersey`}
         title={
           <>
-            1026 <span className="text-red">Broad</span> St.
+            1026 <em className="text-red">Broad</em> Street
           </>
         }
         intro={`${site.address.unit}. Open seven days a week, with late nights till 9 on Friday and Saturday.`}
+        image={{ src: photos.suite.src, alt: photos.suite.alt }}
       />
-      <section className="py-14 sm:py-20">
+      <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <VisitBlock />
-          <dl className="mt-14 grid gap-px border-2 border-ink bg-ink sm:grid-cols-2 lg:grid-cols-3">
+          <h2 className="t-display mt-24 text-center text-5xl sm:text-6xl">
+            Good to <em className="text-red">know</em>
+          </h2>
+          <dl className="mt-12 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
             {FACTS.map((f) => (
-              <div key={f.label} className="bg-card p-6">
-                <dt className="t-tag flex items-center gap-2 text-red">
-                  <XMark className="h-3 w-3" />
-                  {f.label}
-                </dt>
-                <dd className="mt-2 leading-relaxed">{f.value}</dd>
+              <div key={f.label} className="border-t border-line py-6">
+                <dt className="t-display text-2xl italic text-red">{f.label}</dt>
+                <dd className="mt-2 leading-relaxed text-ink-soft">{f.value}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
-      <CtaBand title="See you" sub="on Broad St." />
+      <CtaBand title="See you on Broad Street." />
     </>
   );
 }

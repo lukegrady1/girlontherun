@@ -18,14 +18,14 @@ export default function NotFound() {
         eyebrow="Wrong turn"
         title={
           <>
-            This page <span className="text-red">ran off.</span>
+            This page <em className="text-red">ran off.</em>
           </>
         }
         intro="The link may be old or mistyped. Everything else is right here."
       />
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <ul className="flex flex-wrap gap-3">
+          <ul className="flex flex-wrap justify-center gap-3">
             {nav.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="btn btn-line focus-ring">

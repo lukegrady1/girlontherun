@@ -1,27 +1,26 @@
 import Image from "next/image";
-import { CamelBreak } from "./CamelBreak";
 import { Van } from "@phosphor-icons/react/dist/ssr";
 import { BookButton } from "./BookButton";
+import { OpenOnHash } from "./OpenOnHash";
 import { formatPrice, serviceGroups } from "@/lib/site";
 
 /*
-  The full Vagaro menu. A sticky strip of category chips under the header
-  jumps to each section; each section is a numbered poster title, an
-  optional photo, and a ruled price list with Tam's descriptions verbatim.
+  The full Vagaro menu as a stack of accordions (<details>, so it works
+  with no JavaScript and the browser handles keyboard and find-in-page).
+  The first category starts open. A row of pills at the top jumps to each
+  one; OpenOnHash opens a closed category when the link lands on it.
 */
 export function ServiceMenu() {
   return (
     <>
-      <nav
-        aria-label="Menu categories"
-        className="sticky top-[4.5rem] z-30 border-b-2 border-ink bg-paper/95 backdrop-blur-md"
-      >
-        <ul className="no-scrollbar mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 sm:px-6">
+      <OpenOnHash />
+      <nav aria-label="Menu categories" className="mx-auto max-w-5xl px-4 pt-12 sm:px-6">
+        <ul className="flex flex-wrap justify-center gap-2">
           {serviceGroups.map((g) => (
-            <li key={g.id} className="shrink-0">
+            <li key={g.id}>
               <a
                 href={`#${g.id}`}
-                className="t-tag focus-ring block border-2 border-ink px-3 py-1.5 text-ink transition-colors hover:bg-ink hover:text-paper"
+                className="focus-ring inline-block rounded-full border border-ink/20 px-3.5 py-1.5 text-sm transition-colors hover:border-ink hover:bg-ink hover:text-paper"
               >
                 {g.title}
               </a>
@@ -30,56 +29,65 @@ export function ServiceMenu() {
         </ul>
       </nav>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {serviceGroups.map((g, gi) => (
-          <section
-            key={g.id}
-            id={g.id}
-            aria-labelledby={`${g.id}-title`}
-            className="scroll-mt-36 border-b-2 border-ink py-14 last:border-b-0 sm:py-20"
-          >
-            <div className="grid gap-10 lg:grid-cols-[20rem_1fr] lg:gap-14">
-              <header className="min-w-0 lg:sticky lg:top-40 lg:self-start">
-                <p className="t-tag text-red">{String(gi + 1).padStart(2, "0")} / {String(serviceGroups.length).padStart(2, "0")}</p>
-                <h2 id={`${g.id}-title`} className="t-poster mt-2 text-5xl [overflow-wrap:anywhere] sm:text-7xl">
-                  <CamelBreak text={g.title} />
-                </h2>
-                <p className="mt-3 text-muted">{g.blurb}</p>
-                {g.image && (
-                  <div className="relative mt-6 hidden aspect-[4/5] w-full border-2 border-ink lg:block">
-                    <Image src={g.image.src} alt={g.image.alt} fill sizes="20rem" className="object-cover" />
-                  </div>
+      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="border-t border-ink/20">
+          {serviceGroups.map((g, gi) => (
+            <details
+              key={g.id}
+              id={g.id}
+              open={gi === 0}
+              className="group scroll-mt-28 border-b border-ink/20"
+            >
+              <summary className="focus-ring flex cursor-pointer items-center gap-4 py-6 sm:gap-6 sm:py-7">
+                {g.image ? (
+                  <span className="arch relative hidden h-20 w-16 shrink-0 bg-paper-deep sm:block">
+                    <Image src={g.image.src} alt="" fill sizes="4rem" className="object-cover" />
+                  </span>
+                ) : (
+                  <span className="hidden h-20 w-16 shrink-0 sm:block" aria-hidden="true" />
                 )}
-              </header>
+                <span className="min-w-0 flex-1">
+                  <span className="t-display block text-4xl [overflow-wrap:anywhere] group-open:italic group-open:text-red sm:text-5xl">
+                    {g.title}
+                  </span>
+                  <span className="mt-1 block text-sm text-muted sm:text-base">
+                    {g.blurb} <span className="whitespace-nowrap">· {g.services.length} {g.services.length === 1 ? "service" : "services"}</span>
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/25 transition-colors group-open:border-red group-open:bg-red group-open:text-white"
+                >
+                  <span className="absolute h-px w-3.5 bg-current" />
+                  <span className="plus-v absolute h-3.5 w-px bg-current transition-transform duration-300" />
+                </span>
+              </summary>
 
-              <ul className="min-w-0 border-t-2 border-ink">
+              <ul className="grid gap-x-10 pb-8 sm:pl-[5.5rem] md:grid-cols-2">
                 {g.services.map((s) => (
-                  <li key={s.name} className="border-b border-ink/20 py-5">
-                    <div className="flex items-baseline gap-3">
-                      <h3 className="t-headline min-w-0 text-2xl [overflow-wrap:anywhere] sm:text-[1.7rem]">{s.name}</h3>
-                      <span aria-hidden="true" className="mb-1.5 flex-1 border-b-2 border-dotted border-ink/30" />
-                      <span className={`shrink-0 font-mono text-lg ${s.price === 0 ? "text-red" : ""}`}>
+                  <li key={s.name} className="border-t border-line py-4">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="min-w-0 text-lg font-semibold [overflow-wrap:anywhere]">{s.name}</h3>
+                      <span className={`shrink-0 font-serif text-2xl ${s.price === 0 ? "italic text-red" : ""}`}>
                         {formatPrice(s)}
                       </span>
                     </div>
                     {s.mobile && (
-                      <p className="t-tag mt-2 inline-flex items-center gap-1.5 bg-ink px-2 py-1 text-paper">
-                        <Van size={14} weight="bold" aria-hidden="true" /> Mobile service available
+                      <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-blush px-2.5 py-0.5 text-xs font-medium text-wine">
+                        <Van size={13} aria-hidden="true" /> Mobile service available
                       </p>
                     )}
                     {s.description && (
-                      <p className="mt-2 max-w-3xl leading-relaxed text-ink-soft">{s.description}</p>
+                      <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{s.description}</p>
                     )}
                   </li>
                 ))}
               </ul>
-            </div>
-          </section>
-        ))}
-      </div>
+            </details>
+          ))}
+        </div>
 
-      <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-        <div className="flex flex-col gap-5 border-2 border-ink bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="mt-12 flex flex-col items-center gap-5 rounded-[2rem] bg-card px-6 py-10 text-center shadow-[0_1px_0_var(--color-line)]">
           <p className="max-w-xl text-ink-soft">
             Prices are Tam’s current Vagaro menu. “From” prices depend on length, density, and
             history; your HairChat sets the real number. Vagaro offers Affirm on orders over $50.

@@ -25,7 +25,7 @@ export function BookButton({
       aria-label={ariaLabel ?? (typeof children === "string" ? `${children} (opens Vagaro in a new tab)` : undefined)}
     >
       {children}
-      {arrow && <ArrowUpRight size={18} weight="bold" aria-hidden="true" />}
+      {arrow && <ArrowUpRight size={16} aria-hidden="true" />}
     </a>
   );
 }

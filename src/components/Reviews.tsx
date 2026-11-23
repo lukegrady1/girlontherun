@@ -1,65 +1,59 @@
 import { Star } from "@phosphor-icons/react/dist/ssr";
-import { Reveal } from "./Reveal";
+import { XMark } from "./XMark";
 import { reviews, site } from "@/lib/site";
 
 /*
-  Verbatim Vagaro reviews. Featured ones are set big as pull quotes; the
-  rest flow in a masonry of columns. No per-review stars: the reviewer's
-  own rating is not shown on Vagaro's text, so we only show the aggregate.
+  Verbatim Vagaro reviews. One featured quote is set huge and centered;
+  the rest sit in a horizontal, swipeable rail of cards (scroll-snap, no
+  JS). No per-review stars: only Vagaro's aggregate is shown.
 */
 export function Reviews({ limit }: { limit?: number }) {
-  const featured = reviews.filter((r) => "feature" in r && r.feature);
-  const rest = reviews.filter((r) => !("feature" in r && r.feature)).slice(0, limit);
+  const lead = reviews.find((r) => r.name === "Tessy S.")!;
+  const rest = reviews.filter((r) => r !== lead).slice(0, limit);
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <h2 className="t-poster text-6xl sm:text-8xl">
-          Ten million
-          <br />
-          <span className="text-red">dollar</span> exits.
-        </h2>
+      <figure className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <XMark className="mx-auto h-6 w-6 text-red" />
+        <blockquote className="t-display mt-8 text-[2.1rem] leading-[1.1] sm:text-5xl">
+          “{lead.quote}”
+        </blockquote>
+        <figcaption className="t-tag mt-8 text-muted">{lead.name} · Vagaro</figcaption>
+      </figure>
+
+      <div className="mx-auto mt-16 flex max-w-7xl items-end justify-between gap-6 px-4 sm:px-6">
+        <p className="t-display text-3xl sm:text-4xl">
+          More from the <em>chair</em>
+        </p>
         <a
           href={site.vagaro.reviews}
           target="_blank"
           rel="noopener noreferrer"
-          className="focus-ring flex items-center gap-3 border-2 border-ink bg-card px-4 py-3 hover:bg-ink hover:text-paper"
+          className="focus-ring hidden items-center gap-2 text-sm text-muted hover:text-ink sm:flex"
         >
-          <span className="t-poster text-5xl">{site.rating.value}</span>
-          <span>
-            <span className="flex text-red" aria-hidden="true">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <Star key={i} size={16} weight="fill" />
-              ))}
-            </span>
-            <span className="t-tag">
-              {site.rating.count} reviews on {site.rating.source}
-            </span>
+          <span className="flex text-red" aria-hidden="true">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <Star key={i} size={14} weight="fill" />
+            ))}
           </span>
+          {site.rating.value} · {site.rating.count} reviews on {site.rating.source}
         </a>
       </div>
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-3">
-        {featured.map((r, i) => (
-          <Reveal key={r.name} delay={i * 90}>
-            <figure className={`flex h-full flex-col justify-between p-7 ${i === 1 ? "bg-red text-white" : "bg-ink text-paper"}`}>
-              <blockquote className="text-xl leading-snug sm:text-2xl">
-                <span className="t-poster mr-1 text-5xl leading-none">“</span>
-                {r.quote}
-              </blockquote>
-              <figcaption className="t-tag mt-6 opacity-80">— {r.name}</figcaption>
-            </figure>
-          </Reveal>
-        ))}
-      </div>
-
-      <div className="mt-6 columns-1 gap-6 sm:columns-2 lg:columns-3">
+      <ul
+        className="no-scrollbar mx-auto mt-8 flex max-w-7xl snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 sm:scroll-px-6 sm:gap-5 sm:px-6"
+        aria-label="Client reviews"
+      >
         {rest.map((r) => (
-          <figure key={r.name} className="mb-6 break-inside-avoid border-2 border-ink bg-card p-6">
-            <blockquote className="leading-relaxed text-ink-soft">{r.quote}</blockquote>
-            <figcaption className="t-tag mt-4 text-red">— {r.name}</figcaption>
-          </figure>
+          <li
+            key={r.name}
+            className="flex w-[82vw] max-w-sm shrink-0 snap-start flex-col justify-between rounded-[1.75rem] bg-card p-7 shadow-[0_1px_0_var(--color-line),0_20px_40px_-28px_rgb(61_11_23/0.35)]"
+          >
+            <blockquote className="leading-relaxed text-ink-soft">“{r.quote}”</blockquote>
+            <p className="t-display mt-6 text-2xl italic text-red">{r.name}</p>
+          </li>
         ))}
-      </div>
+      </ul>
+      <p className="mt-3 px-4 text-center text-xs text-muted">Swipe or scroll sideways for more →</p>
     </div>
   );
 }

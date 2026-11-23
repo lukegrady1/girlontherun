@@ -1,46 +1,47 @@
 @import "tailwindcss";
 
 /*
-  GirlOnTheRun — design tokens
+  GirlOnTheRun — "Velvet" direction (branch: different-design)
 
-  Pulled from Tam's own brand: the red crossed-arrows logo, black-and-white
-  damask in the suite, red shelving, studded nameplate. So: ink black, warm
-  paper white, one signal red, and a blush pink that belongs to HairPeace
-  alone. Type is Archivo on its width axis: ultra-condensed uppercase for
-  display (poster/streetwear), normal width for reading. DM Mono does the
-  price tags and labels, like a hang tag.
+  The alternate take on Tam's brand. Where the main branch is a black-and-red
+  street poster, this one is a fashion editorial: warm cream paper, deep wine
+  instead of black, Tam's red pushed toward cherry, and a rose blush. Type is
+  Instrument Serif (big, with italics doing the emphasis) over Instrument Sans.
+  Photos sit in arches, buttons are pills, rules are hairlines.
+
+  Token names match the main branch (ink, paper, red, blush...) so shared
+  components keep working; only the values and the type change.
 */
 
 @theme {
-  --color-paper: #f5f2ec;
-  --color-paper-deep: #ebe6dc;
-  --color-card: #fffdf9;
-  --color-ink: #0f0f10;
-  --color-ink-soft: #2a2a2c;
-  --color-muted: #5b5b5f;
-  --color-line: #d8d2c6;
+  --color-paper: #f8f1ea;
+  --color-paper-deep: #f0e4da;
+  --color-card: #fffaf6;
+  /* "Ink" is a deep wine-brown here, never pure black. */
+  --color-ink: #2a1016;
+  --color-ink-soft: #4a2e33;
+  --color-muted: #7a5f63;
+  --color-line: #e2d1c7;
 
-  /* Signal red. #d0202a on paper is 5.2:1; white on it is 5.6:1. */
-  --color-red: #d0202a;
-  --color-red-deep: #a3151d;
-  /* HairPeace blush. Used only on the HairPeace sections. */
-  --color-blush: #f3d6d3;
-  --color-blush-deep: #e8b9b4;
+  /* Dark sections. */
+  --color-wine: #3d0b17;
+  --color-wine-deep: #2a0710;
 
-  --font-sans: var(--font-archivo), "Archivo", system-ui, sans-serif;
-  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+  /* Cherry. #b3122e on paper is 6.4:1; white on it is 6.9:1. */
+  --color-red: #b3122e;
+  --color-red-deep: #8c0d23;
+
+  --color-blush: #ecd0c8;
+  --color-blush-deep: #dfb5aa;
+  --color-gold: #c8a26b;
+
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-sans: var(--font-instrument-sans), "Instrument Sans", system-ui, sans-serif;
+  --font-mono: var(--font-instrument-sans), system-ui, sans-serif;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-  --animate-marquee: marquee 38s linear infinite;
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
+  --animate-spin-slow: spin 28s linear infinite;
 }
 
 html {
@@ -52,6 +53,9 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-spin-slow {
+    animation: none;
   }
 }
 
@@ -69,28 +73,23 @@ body {
 }
 
 @layer components {
-  /* Poster type: Archivo squeezed to its narrowest width, heavy, uppercase. */
-  .t-poster {
-    font-family: var(--font-sans);
-    font-variation-settings: "wdth" 62;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: -0.01em;
-    line-height: 0.86;
-  }
-  .t-headline {
-    font-family: var(--font-sans);
-    font-variation-settings: "wdth" 75;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: -0.005em;
+  /* Editorial display serif. Italic carries the emphasis. */
+  .t-display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
     line-height: 0.95;
   }
+  .t-display em,
+  .t-display i {
+    font-style: italic;
+  }
+  /* Small tracked caps for labels, prices, and hours. */
   .t-tag {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
   }
 
@@ -98,46 +97,38 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    min-height: 3.25rem;
-    padding: 0 1.5rem;
+    gap: 0.55rem;
+    min-height: 3.1rem;
+    padding: 0 1.6rem;
+    border-radius: 999px;
     font-family: var(--font-sans);
-    font-variation-settings: "wdth" 80;
-    font-weight: 700;
-    font-size: 1rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
     line-height: 1;
     white-space: nowrap;
-    border-radius: 0;
     transition:
-      background-color 180ms var(--ease-out),
-      color 180ms var(--ease-out),
-      transform 180ms var(--ease-out),
-      box-shadow 180ms var(--ease-out);
+      background-color 200ms var(--ease-out),
+      color 200ms var(--ease-out),
+      box-shadow 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
   }
-  /* Hard offset shadow: the button "lifts" off the page like a sticker. */
+  .btn:active {
+    transform: scale(0.97);
+  }
   .btn-red {
     background: var(--color-red);
     color: #fff;
-    box-shadow: 4px 4px 0 var(--color-ink);
   }
   .btn-red:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--color-ink);
-  }
-  .btn-red:active {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 var(--color-ink);
+    background: var(--color-red-deep);
   }
   .btn-red-on-dark {
-    background: var(--color-red);
-    color: #fff;
-    box-shadow: 4px 4px 0 #fff;
+    background: var(--color-blush);
+    color: var(--color-wine);
   }
   .btn-red-on-dark:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 #fff;
+    background: #fff;
   }
   .btn-ink {
     background: var(--color-ink);
@@ -149,7 +140,7 @@ body {
   .btn-line {
     background: transparent;
     color: var(--color-ink);
-    box-shadow: inset 0 0 0 2px var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-ink);
   }
   .btn-line:hover {
     background: var(--color-ink);
@@ -157,75 +148,66 @@ body {
   }
   .btn-line-light {
     background: transparent;
-    color: #fff;
-    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.7);
+    color: var(--color-paper);
+    box-shadow: inset 0 0 0 1px rgb(248 241 234 / 0.5);
   }
   .btn-line-light:hover {
-    background: #fff;
-    color: var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-wine);
   }
   .btn-sm {
-    min-height: 2.75rem;
-    padding: 0 1rem;
-    font-size: 0.9rem;
+    min-height: 2.6rem;
+    padding: 0 1.1rem;
+    font-size: 0.88rem;
   }
 
   .focus-ring:focus-visible {
-    outline: 3px solid var(--color-red);
+    outline: 2px solid var(--color-red);
     outline-offset: 3px;
   }
 
-  /* Underline that draws in from the left on hover. */
   .link-draw {
     background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 2px;
+    background-size: 0% 1px;
     background-position: 0 100%;
     background-repeat: no-repeat;
-    transition: background-size 260ms var(--ease-out);
+    transition: background-size 300ms var(--ease-out);
   }
   .link-draw:hover,
   .link-draw[aria-current="page"] {
-    background-size: 100% 2px;
+    background-size: 100% 1px;
   }
 
-  /* Printed paper grain over the dark bands, so black never reads flat. */
-  .grain {
-    position: relative;
-    isolation: isolate;
+  /* Arched frame: the signature shape of this direction. */
+  .arch {
+    border-radius: 999px 999px 0 0;
+    overflow: hidden;
   }
-  .grain::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.07;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  .arch-full {
+    border-radius: 999px;
+    overflow: hidden;
   }
 
   /*
-    Black lace for HairPeace: scalloped rings on a tight grid. Pure CSS so it
-    scales without an image request.
+    Damask-ish wallpaper, after the black-and-white wall in Tam's suite:
+    a diamond lattice with a dot at each crossing. Used very faintly.
   */
-  .lace {
-    background-color: var(--color-ink);
+  .damask {
+    background-color: var(--color-wine);
     background-image:
-      radial-gradient(circle at 50% 50%, transparent 9px, rgb(243 214 211 / 0.12) 10px, transparent 11px),
-      radial-gradient(circle at 0 0, transparent 9px, rgb(243 214 211 / 0.09) 10px, transparent 11px),
-      radial-gradient(circle at 50% 50%, rgb(243 214 211 / 0.14) 1.5px, transparent 2px);
+      radial-gradient(circle at 50% 50%, rgb(236 208 200 / 0.16) 2px, transparent 2.5px),
+      linear-gradient(45deg, transparent 47%, rgb(236 208 200 / 0.07) 48%, rgb(236 208 200 / 0.07) 52%, transparent 53%),
+      linear-gradient(-45deg, transparent 47%, rgb(236 208 200 / 0.07) 48%, rgb(236 208 200 / 0.07) 52%, transparent 53%);
     background-size:
-      28px 28px,
-      28px 28px,
-      14px 14px;
+      36px 36px,
+      36px 36px,
+      36px 36px;
   }
 
-  /* Taped-photo look for the hero collage. */
-  .tape {
-    position: absolute;
-    width: 5.5rem;
-    height: 1.6rem;
-    background: rgb(245 242 236 / 0.78);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+  /* Scalloped lace edge for the bottom of HairPeace bands. */
+  .scallop-b {
+    -webkit-mask: radial-gradient(14px at 50% 100%, transparent 98%, #000) 50% / 28px 100%;
+    mask: radial-gradient(14px at 50% 100%, transparent 98%, #000) 50% / 28px 100%;
   }
 
   .no-scrollbar {
@@ -234,19 +216,30 @@ body {
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /* Accordion marker swap for the service menu. */
+  details > summary {
+    list-style: none;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] .plus-v {
+    transform: scaleY(0);
+  }
 }
 
-/* Privacy Policy and Terms: plain prose, one column. */
+/* Privacy Policy and Terms. */
 .legal {
   color: var(--color-ink-soft);
-  line-height: 1.7;
+  line-height: 1.75;
 }
 .legal h2 {
-  margin-top: 2.5rem;
-  font-variation-settings: "wdth" 75;
-  font-weight: 800;
-  font-size: 1.5rem;
-  text-transform: uppercase;
+  margin-top: 2.75rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.1;
   color: var(--color-ink);
 }
 .legal p,
@@ -255,7 +248,7 @@ body {
 }
 .legal ul {
   padding-left: 1.25rem;
-  list-style: square;
+  list-style: disc;
 }
 .legal li + li {
   margin-top: 0.35rem;
@@ -265,18 +258,16 @@ body {
 }
 .legal strong {
   color: var(--color-ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 .legal a {
-  color: var(--color-ink);
-  font-weight: 600;
+  color: var(--color-red);
   text-decoration: underline;
-  text-decoration-color: var(--color-red);
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 .legal a:hover {
-  color: var(--color-red);
+  color: var(--color-red-deep);
 }
 
 /* Scroll reveal. Elements start visible if JS never runs. */
@@ -287,19 +278,13 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .reveal[data-reveal="pending"] {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(18px);
   }
   .reveal[data-reveal="in"] {
     opacity: 1;
     transform: none;
     transition:
-      opacity 700ms var(--ease-out),
-      transform 700ms var(--ease-out);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
+      opacity 900ms var(--ease-out),
+      transform 900ms var(--ease-out);
   }
 }

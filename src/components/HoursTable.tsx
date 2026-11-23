@@ -3,7 +3,7 @@
 import { hours } from "@/lib/site";
 import { useTodayIndex } from "./OpenNow";
 
-/* Seven rows, today's marked in red once the client knows what day it is. */
+/* Seven rows; today's is set in italic cherry once the client knows the day. */
 export function HoursTable({ dark = false }: { dark?: boolean }) {
   const today = useTodayIndex();
   return (
@@ -15,13 +15,13 @@ export function HoursTable({ dark = false }: { dark?: boolean }) {
           return (
             <tr
               key={h.day}
-              className={`border-b ${dark ? "border-white/15" : "border-ink/15"} ${isToday ? "text-red" : ""}`}
+              className={`border-b ${dark ? "border-white/15" : "border-line"} ${isToday ? "text-red" : ""}`}
             >
-              <th scope="row" className="py-2.5 pr-4 font-semibold">
+              <th scope="row" className={`py-2.5 pr-4 font-serif text-xl font-normal ${isToday ? "italic" : ""}`}>
                 {h.day}
-                {isToday && <span className="t-tag ml-2 align-middle">Today</span>}
+                {isToday && <span className="t-tag ml-2 align-middle text-[0.62rem]">Today</span>}
               </th>
-              <td className="py-2.5 text-right font-mono text-[0.95rem] tabular-nums">{h.label}</td>
+              <td className="py-2.5 text-right text-[0.95rem] tabular-nums">{h.label}</td>
             </tr>
           );
         })}

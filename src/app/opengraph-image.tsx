@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
 /*
-  Open Graph card, rendered at build time. Archivo ExtraBold Condensed is
+  Open Graph card, rendered at build time. Instrument Serif is
   fetched from Google Fonts; if that fails the card falls back to the
   default sans so a font outage never breaks a deploy.
 */
@@ -15,7 +15,7 @@ export const contentType = "image/png";
 async function loadFont(): Promise<ArrayBuffer | null> {
   try {
     const css = await fetch(
-      "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5,800&display=swap",
+      "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap",
       { headers: { "User-Agent": "Mozilla/5.0" } },
     ).then((r) => r.text());
     const url = css.match(/src: url\((https:[^)]+\.(?:ttf|woff))\)/)?.[1];
@@ -41,7 +41,7 @@ function X({ size: s, color }: { size: number; color: string }) {
 
 export default async function Image() {
   const font = await loadFont();
-  const family = font ? "Archivo" : "sans-serif";
+  const family = font ? "Instrument Serif" : "serif";
 
   return new ImageResponse(
     (
@@ -51,33 +51,25 @@ export default async function Image() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
+          alignItems: "center",
+          justifyContent: "center",
           padding: 64,
-          background: "#0f0f10",
-          color: "#f5f2ec",
+          background: "#3d0b17",
+          color: "#f8f1ea",
           fontFamily: family,
-          position: "relative",
+          textAlign: "center",
         }}
       >
-        <div style={{ position: "absolute", right: -60, top: 40, display: "flex", opacity: 0.95 }}>
-          <X size={520} color="#d0202a" />
-        </div>
-        <div style={{ display: "flex", fontSize: 30, letterSpacing: 3, color: "#c9c4bb" }}>
-          SHREWSBURY, NJ · LICENSED SINCE {site.since}
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 150, fontWeight: 800, lineHeight: 0.86, textTransform: "uppercase" }}>
-          <span>Girls run</span>
-          <span>the world.</span>
-        </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 40, fontWeight: 800, textTransform: "uppercase" }}>
-          <span>GirlOnTheRun · tam.i.am</span>
-          <span style={{ background: "#d0202a", color: "#fff", padding: "6px 18px" }}>Book on Vagaro</span>
+        <X size={56} color="#ecd0c8" />
+        <div style={{ display: "flex", marginTop: 36, fontSize: 132, lineHeight: 1 }}>Girls run the world.</div>
+        <div style={{ display: "flex", marginTop: 28, fontSize: 40, color: "#ecd0c8" }}>
+          GirlOnTheRun · tam.i.am · Shrewsbury, NJ · since {site.since}
         </div>
       </div>
     ),
     {
       ...size,
-      ...(font ? { fonts: [{ name: "Archivo", data: font, weight: 800 as const, style: "normal" as const }] } : {}),
+      ...(font ? { fonts: [{ name: "Instrument Serif", data: font, weight: 400 as const, style: "normal" as const }] } : {}),
     },
   );
 }

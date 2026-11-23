@@ -4,14 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { List, X } from "@phosphor-icons/react";
-import { nav, site } from "@/lib/site";
+import { hoursSummary, nav, site } from "@/lib/site";
 import { BookButton } from "./BookButton";
 
 /*
-  Full-height black sheet with poster-size links. It remembers the path it
-  was opened on and counts as open only while that is still the current
-  path, so any navigation (logo, Book, a link) closes it. Escape closes it
-  too, and the page behind stops scrolling while it is up.
+  Full-height wine sheet with big serif links. It remembers the path it was
+  opened on and counts as open only while that is still the current path,
+  so any navigation closes it. Escape closes it, and the page behind stops
+  scrolling while it is up.
 */
 export function MobileMenu() {
   const pathname = usePathname();
@@ -40,39 +40,39 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-nav"
         aria-label={open ? "Close menu" : "Open menu"}
-        className="focus-ring inline-flex h-11 w-11 items-center justify-center bg-ink text-paper"
+        className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 text-ink"
       >
-        {open ? <X size={22} weight="bold" /> : <List size={22} weight="bold" />}
+        {open ? <X size={20} /> : <List size={20} />}
       </button>
       {open && (
         <nav
           id="mobile-nav"
           aria-label="Site"
-          className="grain fixed inset-x-0 top-[4.5rem] bottom-0 z-50 overflow-y-auto bg-ink px-5 pb-10 pt-6 text-paper"
+          className="damask fixed inset-x-0 top-[4.5rem] bottom-0 z-50 overflow-y-auto px-6 pb-10 pt-8 text-paper"
         >
-          <ul>
-            {nav.map((n, i) => {
+          <ul className="space-y-1">
+            {nav.map((n) => {
               const active = pathname === n.href;
               return (
-                <li key={n.href} className="border-b border-white/10">
+                <li key={n.href}>
                   <Link
                     href={n.href}
                     aria-current={active ? "page" : undefined}
-                    className={`focus-ring flex items-baseline gap-4 py-3 ${active ? "text-red" : "text-paper"}`}
+                    className={`t-display focus-ring block py-1.5 text-5xl ${active ? "italic text-blush" : "text-paper"}`}
                   >
-                    <span className="t-tag text-white/45">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="t-poster text-5xl">{n.label}</span>
+                    {n.label}
                   </Link>
                 </li>
               );
             })}
           </ul>
-          <div className="mt-8 grid gap-3">
+          <div className="mt-10 grid gap-3">
             <BookButton className="btn btn-red-on-dark w-full" />
             <a href={site.phoneHref} className="btn btn-line-light focus-ring w-full">
               Call {site.phone}
             </a>
           </div>
+          <p className="mt-8 text-center text-sm text-paper/60">{hoursSummary}</p>
         </nav>
       )}
     </div>

@@ -6,8 +6,9 @@ import { ArrowLeft, ArrowRight, X } from "@phosphor-icons/react";
 import type { GalleryItem } from "@/lib/site";
 
 /*
-  Uneven grid of work with a tag on each tile. Tapping opens a <dialog>
-  lightbox (native focus trap, Escape to close, arrow keys to step).
+  Masonry of work (CSS columns, so each photo keeps its own shape) with
+  soft rounded corners and the tag as a little pill. Tapping opens a
+  <dialog> lightbox (native focus trap, Escape to close, arrow keys step).
 */
 export function GalleryGrid({ items }: { items: GalleryItem[] }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -38,23 +39,27 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
 
   return (
     <>
-      <ul className="grid auto-rows-[11rem] grid-flow-row-dense grid-cols-2 gap-3 sm:auto-rows-[15rem] sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+      <ul className="columns-2 gap-3 sm:gap-5 md:columns-3 lg:columns-4">
         {items.map((g, i) => (
-          <li key={g.src} className={i % 7 === 0 ? "row-span-2" : ""}>
+          <li key={g.src} className="mb-3 break-inside-avoid sm:mb-5">
             <button
               type="button"
               onClick={() => open(i)}
-              className="focus-ring group relative block h-full w-full overflow-hidden bg-ink"
+              className={`focus-ring group relative block w-full overflow-hidden bg-paper-deep ${i % 5 === 0 ? "arch" : "rounded-[1.5rem]"}`}
               aria-label={`View larger: ${g.alt}`}
             >
-              <Image
-                src={g.src}
-                alt={g.alt}
-                fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                className="object-cover transition duration-500 group-hover:scale-[1.04] group-hover:opacity-80"
-              />
-              <span className="t-tag absolute bottom-0 left-0 bg-paper px-2 py-1 text-ink">{g.tag}</span>
+              <span className={`relative block ${i % 3 === 0 ? "aspect-[3/4]" : i % 3 === 1 ? "aspect-square" : "aspect-[4/5]"}`}>
+                <Image
+                  src={g.src}
+                  alt={g.alt}
+                  fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                  className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                />
+              </span>
+              <span className="absolute bottom-3 left-3 rounded-full bg-paper/90 px-2.5 py-1 text-[0.7rem] font-medium text-ink backdrop-blur">
+                {g.tag}
+              </span>
             </button>
           </li>
         ))}
@@ -62,29 +67,29 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
 
       <dialog
         ref={ref}
-        className="m-auto max-h-[92dvh] w-[min(92vw,56rem)] bg-transparent p-0 backdrop:bg-ink/90"
+        className="m-auto max-h-[92dvh] w-[min(92vw,56rem)] bg-transparent p-0 backdrop:bg-wine/90"
         onClick={(e) => {
           if (e.target === ref.current) ref.current?.close();
         }}
       >
-        <div className="relative bg-ink">
+        <div className="relative overflow-hidden rounded-[1.5rem] bg-wine-deep">
           <div className="relative h-[78dvh]">
             <Image src={current.src} alt={current.alt} fill sizes="92vw" className="object-contain" />
           </div>
           <div className="flex items-center justify-between gap-3 bg-paper px-3 py-2">
             <p className="text-sm text-ink">
-              <span className="t-tag mr-2 text-red">{current.tag}</span>
+              <span className="t-display mr-2 text-lg italic text-red">{current.tag}</span>
               {current.alt}
             </p>
             <div className="flex shrink-0 gap-1">
               <button type="button" onClick={() => step(-1)} className="focus-ring p-2" aria-label="Previous photo">
-                <ArrowLeft size={20} weight="bold" />
+                <ArrowLeft size={20} />
               </button>
               <button type="button" onClick={() => step(1)} className="focus-ring p-2" aria-label="Next photo">
-                <ArrowRight size={20} weight="bold" />
+                <ArrowRight size={20} />
               </button>
               <button type="button" onClick={() => ref.current?.close()} className="focus-ring p-2" aria-label="Close">
-                <X size={20} weight="bold" />
+                <X size={20} />
               </button>
             </div>
           </div>

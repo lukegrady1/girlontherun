@@ -1,146 +1,166 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { CategoryCards } from "@/components/CategoryCards";
 import { CtaBand } from "@/components/CtaBand";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { HairPeaceFeature } from "@/components/HairPeaceFeature";
 import { Hero } from "@/components/Hero";
-import { MenuIndex } from "@/components/MenuIndex";
 import { Reveal } from "@/components/Reveal";
 import { Reviews } from "@/components/Reviews";
-import { Ticker } from "@/components/Ticker";
 import { VisitBlock } from "@/components/VisitBlock";
-import { XMark } from "@/components/XMark";
+import { Ornament } from "@/components/XMark";
 import { about, gallery, photos, site } from "@/lib/site";
 
-const TICKER = [
-  "Cuts",
-  "Color",
-  "Balayage",
-  "Keratin",
-  "HairPeace",
-  "Brow Bar",
-  "Xtensions",
-  "Braids",
-  "RoseGold",
-  "ForTheFellas",
-  "KidsCuts",
-] as const;
+/* Words for the "every..." line under the hero; set as a quiet serif row. */
+const PROMISES = ["Every hair type", "Every texture", "Every pronoun"] as const;
+
+function SectionHead({
+  label,
+  title,
+  children,
+  center = false,
+}: {
+  label: string;
+  title: React.ReactNode;
+  children?: React.ReactNode;
+  center?: boolean;
+}) {
+  return (
+    <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
+      <p className="t-tag text-red">{label}</p>
+      <h2 className="t-display mt-4 text-5xl sm:text-7xl">{title}</h2>
+      {children && <div className="mt-5 text-lg leading-relaxed text-ink-soft">{children}</div>}
+    </div>
+  );
+}
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Ticker words={TICKER} />
 
-      {/* 01 — Meet Tam */}
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-          <Reveal className="relative">
-            <div className="relative aspect-[4/5] w-full max-w-md border-2 border-ink shadow-[10px_10px_0_var(--color-red)]">
+      <section className="border-y border-line bg-card py-7">
+        <ul className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-8 gap-y-2 px-4 text-center">
+          {PROMISES.map((p, i) => (
+            <li key={p} className="t-display flex items-center gap-8 text-2xl italic sm:text-3xl">
+              {i > 0 && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-red" />}
+              {p}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Meet Tam */}
+      <section className="py-24 sm:py-32">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20">
+          <Reveal className="relative order-2 lg:order-1">
+            <div className="arch relative mx-auto aspect-[4/5] w-full max-w-md bg-paper-deep">
               <Image src={photos.tamAlt.src} alt={photos.tamAlt.alt} fill sizes="(min-width: 1024px) 28rem, 90vw" className="object-cover" />
             </div>
-            <div className="absolute -bottom-6 left-6 w-48 -rotate-3 sm:left-auto sm:right-8 lg:-right-6">
-              <Image src={photos.nameplate.src} alt={photos.nameplate.alt} width={800} height={491} className="h-auto w-full" />
+            <div className="arch-full absolute -bottom-6 left-2 h-36 w-36 border-[6px] border-paper sm:left-6 sm:h-44 sm:w-44">
+              <Image src={photos.logoSign.src} alt={photos.logoSign.alt} fill sizes="11rem" className="object-cover" />
             </div>
           </Reveal>
-          <Reveal delay={100}>
-            <p className="t-tag flex items-center gap-3 text-red">
-              <span className="bg-red px-1.5 py-0.5 text-white">01</span>Meet {site.ownerShort}
-            </p>
-            <h2 className="t-poster mt-4 text-6xl sm:text-8xl">
-              Stylist.
-              <br />
-              Seamstress.
-              <br />
-              <span className="text-red">Since {site.since}.</span>
-            </h2>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink-soft">{about.bio[0]}</p>
-            <ul className="mt-8 grid gap-5 sm:grid-cols-3">
-              {about.pillars.map((p) => (
-                <li key={p.title} className="border-t-2 border-ink pt-3">
-                  <p className="flex items-start gap-2 font-bold">
-                    <XMark className="mt-1 h-3.5 w-3.5 shrink-0 text-red" />
-                    {p.title}
-                  </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{p.text}</p>
+          <Reveal delay={100} className="order-1 min-w-0 lg:order-2">
+            <SectionHead
+              label={`Meet ${site.ownerShort}`}
+              title={
+                <>
+                  Stylist, seamstress, <em className="text-red">and</em> your hair person since{" "}
+                  {site.since}.
+                </>
+              }
+            >
+              <p>{about.bio[0]}</p>
+            </SectionHead>
+            <ul className="mt-10 space-y-5">
+              {about.pillars.map((p, i) => (
+                <li key={p.title} className="flex gap-5 border-t border-line pt-5">
+                  <span className="t-display text-3xl italic text-red">{["i", "ii", "iii"][i]}</span>
+                  <div>
+                    <p className="font-semibold">{p.title}</p>
+                    <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">{p.text}</p>
+                  </div>
                 </li>
               ))}
             </ul>
-            <Link href="/about/" className="link-draw focus-ring mt-8 inline-flex items-center gap-2 font-bold uppercase tracking-wide">
-              The whole story <ArrowRight size={18} weight="bold" aria-hidden="true" />
+            <Link href="/about/" className="link-draw focus-ring mt-9 inline-flex items-center gap-2 font-medium">
+              Read Tam’s story <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </Reveal>
         </div>
       </section>
 
-      {/* 02 — Menu index */}
-      <section className="border-t-2 border-ink bg-card py-20 sm:py-28">
+      {/* Menu */}
+      <section className="bg-paper-deep py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="t-tag flex items-center gap-3 text-red">
-                <span className="bg-red px-1.5 py-0.5 text-white">02</span>The menu
-              </p>
-              <h2 className="t-poster mt-4 text-6xl sm:text-8xl">Pick your run.</h2>
-            </div>
-            <p className="max-w-sm text-muted">
-              Eleven categories, every price listed. Not sure? Book a free{" "}
-              <Link href="/services/#hairchat" className="font-bold text-ink underline decoration-red decoration-2 underline-offset-4">
+          <SectionHead
+            center
+            label="The menu"
+            title={
+              <>
+                Something for <em className="text-red">every</em> visit.
+              </>
+            }
+          >
+            <p>
+              Eleven categories, every price listed. Not sure where to start? Book a free{" "}
+              <Link href="/services/#hairchat" className="text-red underline decoration-1 underline-offset-4">
                 HairChat
               </Link>{" "}
-              and figure it out together.
+              first.
             </p>
+          </SectionHead>
+          <div className="mt-16">
+            <CategoryCards />
           </div>
-          <MenuIndex />
         </div>
       </section>
 
-      {/* 03 — HairPeace */}
       <HairPeaceFeature compact />
 
-      {/* 04 — Work */}
-      <section className="py-20 sm:py-28">
+      {/* Work */}
+      <section className="py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="t-tag flex items-center gap-3 text-red">
-                <span className="bg-red px-1.5 py-0.5 text-white">04</span>The work
-              </p>
-              <h2 className="t-poster mt-4 text-6xl sm:text-8xl">Before. After. Out the door.</h2>
-            </div>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHead
+              label="The work"
+              title={
+                <>
+                  Fresh out of <em className="text-red">the chair.</em>
+                </>
+              }
+            />
             <Link href="/gallery/" className="btn btn-line focus-ring">
-              Full gallery
+              See the full gallery
             </Link>
           </div>
-          <GalleryGrid items={gallery.slice(0, 7)} />
+          <div className="mt-14">
+            <GalleryGrid items={gallery.slice(0, 8)} />
+          </div>
         </div>
       </section>
 
-      <Ticker
-        tone="ink"
-        words={["Every hair type", "Every texture", "Every pronoun", "Run wild", "Perfectly imperfect"]}
-      />
-
-      {/* 05 — Reviews */}
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="t-tag mb-4 flex items-center gap-3 text-red">
-            <span className="bg-red px-1.5 py-0.5 text-white">05</span>Clients talking
-          </p>
-          <Reviews limit={6} />
-        </div>
+      {/* Reviews */}
+      <section className="bg-paper-deep py-24 sm:py-32">
+        <p className="t-tag mb-10 text-center text-red">Kind words</p>
+        <Reviews limit={8} />
       </section>
 
-      {/* 06 — Visit */}
-      <section className="border-t-2 border-ink bg-paper-deep py-20 sm:py-28">
+      {/* Visit */}
+      <section className="py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="t-tag flex items-center gap-3 text-red">
-            <span className="bg-red px-1.5 py-0.5 text-white">06</span>Visit
-          </p>
-          <h2 className="t-poster mb-10 mt-4 text-6xl sm:text-8xl">
-            Broad St, <span className="text-red">Shrewsbury.</span>
-          </h2>
+          <SectionHead
+            center
+            label="Visit"
+            title={
+              <>
+                1026 Broad Street, <em className="text-red">Shrewsbury.</em>
+              </>
+            }
+          />
+          <Ornament className="mb-14 mt-10 text-ink" />
           <VisitBlock />
         </div>
       </section>

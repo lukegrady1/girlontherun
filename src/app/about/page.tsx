@@ -3,7 +3,7 @@ import Image from "next/image";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
-import { Ticker } from "@/components/Ticker";
+import { SpinBadge } from "@/components/SpinBadge";
 import { XMark } from "@/components/XMark";
 import { about, photos, site, visit } from "@/lib/site";
 
@@ -22,89 +22,82 @@ export default function AboutPage() {
         eyebrow="The girl on the run"
         title={
           <>
-            tam<span className="text-red">.</span>i<span className="text-red">.</span>am
+            Meet <em className="text-red">{site.owner}</em>
           </>
         }
         intro={`Licensed cosmetologist since ${site.since}. Hair artist, seamstress, and the hairdresser some clients have had since they were in a stroller.`}
+        image={{ src: photos.tam.src, alt: photos.tam.alt, position: "object-bottom" }}
       />
 
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:items-start">
-          <Reveal className="grid min-w-0 grid-cols-2 gap-4">
-            <div className="relative col-span-2 aspect-[518/700] border-2 border-ink sm:col-span-1 sm:row-span-2">
-              <Image src={photos.tam.src} alt={photos.tam.alt} fill sizes="(min-width: 1024px) 22rem, 90vw" className="object-cover object-bottom" />
-            </div>
-            <div className="relative hidden aspect-square border-2 border-ink sm:block">
-              <Image src={photos.inspired.src} alt={photos.inspired.alt} fill sizes="16rem" className="object-cover" />
-            </div>
-            <div className="relative hidden aspect-square border-2 border-ink sm:block">
-              <Image src={photos.logoSign.src} alt={photos.logoSign.alt} fill sizes="16rem" className="object-cover" />
-            </div>
-          </Reveal>
-
-          <Reveal delay={100} className="min-w-0">
-            <h2 className="t-poster text-5xl sm:text-7xl">
-              Hair artistry
-              <br />
-              <span className="text-red">×</span> seamstressing.
+      <section className="py-24 sm:py-32">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <Reveal>
+            <h2 className="t-display text-center text-5xl sm:text-7xl">
+              Hair artistry <em className="text-red">meets</em> seamstressing.
             </h2>
-            <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink-soft">
+            <div className="mt-12 space-y-6 text-lg leading-relaxed text-ink-soft">
               {about.bio.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
             </div>
-            <blockquote className="mt-10 border-l-8 border-red pl-6">
-              <p className="t-headline text-3xl sm:text-4xl">“{about.promise}”</p>
-              <footer className="t-tag mt-3 text-muted">— {site.owner}</footer>
-            </blockquote>
           </Reveal>
         </div>
       </section>
 
-      <Ticker words={["Since 2001", "All hair types", "All textures", "Gender-free menu", "Patent pending"]} />
+      <section className="bg-blush py-24 sm:py-28">
+        <figure className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+          <XMark className="mx-auto h-6 w-6 text-red" />
+          <blockquote className="t-display mt-8 text-5xl leading-[1.05] sm:text-7xl">
+            “{about.promise}”
+          </blockquote>
+          <figcaption className="t-tag mt-8 text-ink-soft">{site.owner}</figcaption>
+        </figure>
+      </section>
 
-      <section className="py-20 sm:py-28">
+      <section className="py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 className="t-poster text-6xl sm:text-8xl">What you get.</h2>
-          <ol className="mt-12 grid gap-px border-2 border-ink bg-ink md:grid-cols-3">
+          <h2 className="t-display text-center text-5xl sm:text-7xl">
+            What you <em className="text-red">can expect</em>
+          </h2>
+          <ol className="mt-16 grid gap-6 md:grid-cols-3">
             {about.pillars.map((p, i) => (
-              <li key={p.title} className="bg-card p-8">
-                <span className="t-poster text-7xl text-red">0{i + 1}</span>
-                <h3 className="t-headline mt-4 text-2xl">{p.title}</h3>
-                <p className="mt-3 leading-relaxed text-ink-soft">{p.text}</p>
+              <li key={p.title} className="rounded-[2rem] bg-card p-8 text-center shadow-[0_1px_0_var(--color-line)]">
+                <span className="t-display text-6xl italic text-red">{["i", "ii", "iii"][i]}</span>
+                <h3 className="t-display mt-4 text-3xl">{p.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted">{p.text}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="grain bg-ink py-20 text-paper sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p className="t-tag text-red">The suite</p>
-            <h2 className="t-poster mt-4 text-6xl sm:text-8xl">Cozy. Private. Very chic.</h2>
+      <section className="damask py-24 text-paper sm:py-32">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2">
+          <div className="min-w-0">
+            <p className="t-tag text-blush/85">The suite</p>
+            <h2 className="t-display mt-5 text-6xl sm:text-7xl">
+              Cozy. Private. <em className="text-blush">Very chic.</em>
+            </h2>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-paper/80">
-              Damask walls, red shelves, a vintage dryer hood, a Brow Bar, and the HairCloset.
-              One chair, one client, no salon-floor noise.
+              Damask walls, red shelves, a vintage dryer hood, a Brow Bar, and the HairCloset. One
+              chair, one client, no salon-floor noise.
             </p>
-            <ul className="mt-8 grid grid-cols-2 gap-3">
+            <ul className="mt-8 flex flex-wrap gap-2">
               {[visit.parking, ...visit.amenities].map((a) => (
-                <li key={a} className="flex items-center gap-2 text-paper/90">
-                  <XMark className="h-3.5 w-3.5 text-red" />
+                <li key={a} className="rounded-full border border-blush/30 px-3.5 py-1.5 text-sm text-paper/90">
                   {a}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="relative col-span-2 aspect-[16/10] border-2 border-paper">
-              <Image src={photos.suite.src} alt={photos.suite.alt} fill sizes="(min-width: 1024px) 36rem, 90vw" className="object-cover" />
+          <div className="relative">
+            <div className="arch relative aspect-[4/5] w-[80%] border-[6px] border-blush/90">
+              <Image src={photos.suite.src} alt={photos.suite.alt} fill sizes="(min-width: 1024px) 30rem, 80vw" className="object-cover" />
             </div>
-            {photos.suiteDetails.slice(0, 2).map((p) => (
-              <div key={p.src} className="relative aspect-square border-2 border-paper">
-                <Image src={p.src} alt={p.alt} fill sizes="18rem" className="object-cover" />
-              </div>
-            ))}
+            <div className="arch-full absolute bottom-6 right-0 aspect-square w-[42%] border-[6px] border-blush/90">
+              <Image src={photos.suiteDetails[0].src} alt={photos.suiteDetails[0].alt} fill sizes="14rem" className="object-cover" />
+            </div>
+            <SpinBadge tone="blush" className="absolute right-[30%] top-4 h-24 w-24 sm:h-28 sm:w-28" text="Shrewsbury · New Jersey · " />
           </div>
         </div>
       </section>

@@ -33,6 +33,9 @@ npm run lint
 
 ## Design
 
+> **Branch `different-design`** is the alternate "Velvet" direction for the client to compare against `main`: same pages, content, and data (`site.ts` is untouched), different look. Instrument Serif + Instrument Sans, cream paper, deep wine instead of black, cherry red, blush; arched photo frames, pill buttons, a CSS `.damask` pattern for dark bands, a scalloped `.scallop-b` hem on HairPeace, a spinning `SpinBadge`, and the service menu as `<details>` accordions (`OpenOnHash` opens the one a link points to). Token names match `main` so the shared pieces carry over. The notes below describe `main`.
+
+
 Pulled from Tam's brand: red crossed-arrows logo, black-and-white damask suite, red shelving. Ink black, warm paper, one signal red (`--color-red`), and blush (`--color-blush`) used only for HairPeace. Poster headlines are Archivo at `wdth 62`, uppercase (`.t-poster`). Buttons are square with a hard offset shadow. HairPeace sections use the CSS `.lace` pattern.
 
 ## Booking

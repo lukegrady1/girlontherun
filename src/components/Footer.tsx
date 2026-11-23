@@ -1,38 +1,51 @@
 import Link from "next/link";
 import { BookButton } from "./BookButton";
-import { XMark } from "./XMark";
+import { Wordmark, XMark } from "./XMark";
 import { fullAddress, hoursSummary, legalNav, nav, site } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="grain relative overflow-hidden bg-ink text-paper">
-      {/* Giant watermark X bleeding off the right edge. */}
-      <XMark className="pointer-events-none absolute -right-24 -top-16 h-[28rem] w-[28rem] text-white/[0.04]" />
+    <footer className="damask text-paper">
+      <div className="mx-auto max-w-7xl px-4 pb-10 pt-20 sm:px-6 sm:pt-24">
+        <div className="text-center">
+          <p className="t-tag text-blush/80">{site.owner} · since {site.since}</p>
+          <p className="t-display mx-auto mt-5 max-w-4xl text-6xl sm:text-8xl">
+            Blend in <em className="text-blush">or</em> stand out.
+          </p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <BookButton className="btn btn-red-on-dark" />
+            <a href={site.phoneHref} className="btn btn-line-light focus-ring">
+              Call {site.phone}
+            </a>
+          </div>
+        </div>
 
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 sm:pt-20">
-        <p className="t-poster text-[18vw] leading-[0.8] text-paper sm:text-[9.5rem]">
-          Run <span className="text-red">the</span> world.
-        </p>
-
-        <div className="mt-12 grid gap-10 border-t border-white/15 pt-10 md:grid-cols-[1.3fr_1fr_auto]">
+        <div className="mt-20 grid gap-10 border-t border-paper/15 pt-12 md:grid-cols-3">
           <div>
-            <p className="t-tag text-white/55">The suite</p>
-            <address className="mt-3 space-y-1 not-italic text-paper/90">
+            <Wordmark light />
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/70">
+              A private hair suite in Shrewsbury, New Jersey. Cuts, color, extensions, and
+              HairPeace, by {site.owner}.
+            </p>
+          </div>
+          <div>
+            <p className="t-tag text-blush/80">Visit</p>
+            <address className="mt-4 space-y-1.5 text-sm not-italic text-paper/85">
               <p>{fullAddress}</p>
               <p>
-                <a href={site.phoneHref} className="font-bold text-paper hover:text-red">
+                <a href={site.phoneHref} className="link-draw">
                   {site.phone}
                 </a>
               </p>
-              <p className="text-paper/70">{hoursSummary}</p>
+              <p className="text-paper/65">{hoursSummary}</p>
             </address>
           </div>
           <nav aria-label="Footer">
-            <p className="t-tag text-white/55">Pages</p>
-            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2">
+            <p className="t-tag text-blush/80">Explore</p>
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
               {nav.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="link-draw text-paper/90 hover:text-paper">
+                  <Link href={n.href} className="link-draw text-paper/85 hover:text-paper">
                     {n.label}
                   </Link>
                 </li>
@@ -42,24 +55,18 @@ export function Footer() {
                   href={site.vagaro.profile}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-draw text-paper/90 hover:text-paper"
+                  className="link-draw text-paper/85 hover:text-paper"
                 >
                   Vagaro reviews
                 </a>
               </li>
             </ul>
           </nav>
-          <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
-            <BookButton className="btn btn-red-on-dark" />
-            <a href={site.phoneHref} className="btn btn-line-light focus-ring">
-              Call {site.phone}
-            </a>
-          </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-paper/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-paper/15 pt-6 text-xs text-paper/55 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-2">
-            <XMark className="h-3.5 w-3.5 text-red" />© {new Date().getFullYear()} {site.name} by{" "}
+            <XMark className="h-3 w-3 text-blush" />© {new Date().getFullYear()} {site.name} by{" "}
             {site.owner}. All rights reserved.
           </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1">

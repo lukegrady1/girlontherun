@@ -20,17 +20,17 @@ export default function ServicesPage() {
         eyebrow={`${allServices.length} services · every price listed`}
         title={
           <>
-            The <span className="text-red">whole</span> menu.
+            The <em className="text-red">whole</em> menu
           </>
         }
         intro="Cut, color, smooth, extend, braid, brow. Every price below is straight from Tam’s Vagaro book, so what you see here is what you’ll see when you book."
       >
-        <div className="mt-8">
+        <div className="mt-8 flex justify-center">
           <BookButton />
         </div>
       </PageHeader>
       <ServiceMenu />
-      <CtaBand title="Can’t decide?" sub="Book a free HairChat." />
+      <CtaBand title="Can’t decide?" sub="Book a free HairChat and figure it out together." />
     </>
   );
 }

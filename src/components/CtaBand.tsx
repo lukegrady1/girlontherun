@@ -1,26 +1,32 @@
+import Image from "next/image";
 import { BookButton } from "./BookButton";
-import { site } from "@/lib/site";
+import { photos, site } from "@/lib/site";
 
-/* Red closing band before the footer. */
+/*
+  Closing invitation before the footer: blush band, a round photo of Tam,
+  one serif line, and the two ways to book.
+*/
 export function CtaBand({
-  title = "Blend in or stand out.",
-  sub = "I got you.",
+  title = "Ready when you are.",
+  sub = "Book online in a minute, or call the suite.",
 }: {
   title?: string;
   sub?: string;
 }) {
   return (
-    <section className="border-t-2 border-ink bg-red text-white">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:px-6 md:flex-row md:items-end md:justify-between">
-        <h2 className="t-poster text-6xl sm:text-8xl">
-          {title}
-          <br />
-          <span className="text-ink">{sub}</span>
-        </h2>
-        <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
-          <BookButton className="btn btn-ink !text-white hover:!bg-white hover:!text-ink" />
-          <a href={site.phoneHref} className="btn btn-line-light focus-ring">
-            Call {site.phone}
+    <section className="bg-blush">
+      <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 px-4 py-20 text-center sm:px-6 md:flex-row md:text-left">
+        <div className="arch-full relative h-36 w-36 shrink-0 border-4 border-paper sm:h-44 sm:w-44">
+          <Image src={photos.tam.src} alt={photos.tam.alt} fill sizes="11rem" className="object-cover object-bottom" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <h2 className="t-display text-5xl sm:text-6xl">{title}</h2>
+          <p className="mt-3 text-lg text-ink-soft">{sub}</p>
+        </div>
+        <div className="flex shrink-0 flex-col gap-3">
+          <BookButton />
+          <a href={site.phoneHref} className="btn btn-line focus-ring">
+            {site.phone}
           </a>
         </div>
       </div>

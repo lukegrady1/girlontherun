@@ -1,40 +1,49 @@
 import Link from "next/link";
-import { Phone } from "@phosphor-icons/react/dist/ssr";
 import { BookButton } from "./BookButton";
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks } from "./NavLinks";
 import { Wordmark } from "./XMark";
-import { site } from "@/lib/site";
+import { hoursSummary, site } from "@/lib/site";
 
 /*
-  Sticky header on paper with a hard ink rule underneath. Phone: wordmark,
-  call, Book, menu. Desktop adds the inline links.
+  Two-tier header. A thin wine strip with the address and hours (lg and up
+  only), then the cream bar: serif wordmark, links, and a pill Book button.
+  Only the cream bar is sticky, so the strip scrolls away.
 */
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Link href="/" className="focus-ring" aria-label={`${site.displayName}, home`}>
-          <Wordmark />
-        </Link>
-
-        <NavLinks />
-
-        <div className="flex items-center gap-2">
-          <a
-            href={site.phoneHref}
-            className="btn btn-line btn-sm focus-ring !px-3"
-            aria-label={`Call ${site.phone}`}
-          >
-            <Phone size={18} weight="bold" aria-hidden="true" />
-            <span className="hidden xl:inline">{site.phone}</span>
-          </a>
-          <BookButton className="btn btn-red btn-sm !shadow-[3px_3px_0_var(--color-ink)]" arrow={false}>
-            Book
-          </BookButton>
-          <MobileMenu />
+    <>
+      <div className="hidden bg-wine text-paper/80 lg:block">
+        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-xs tracking-wide">
+          <span>
+            {site.address.line1}, {site.address.city}, {site.address.state}
+          </span>
+          <span className="italic">“{site.tagline}”</span>
+          <span>{hoursSummary}</span>
         </div>
       </div>
-    </header>
+      <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
+        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+          <Link href="/" className="focus-ring" aria-label={`${site.displayName}, home`}>
+            <Wordmark />
+          </Link>
+
+          <NavLinks />
+
+          <div className="flex items-center gap-2">
+            <a
+              href={site.phoneHref}
+              className="link-draw focus-ring mr-2 hidden text-sm font-medium xl:inline"
+            >
+              {site.phone}
+            </a>
+            <BookButton className="btn btn-red btn-sm" arrow={false}>
+              Book now
+            </BookButton>
+            <MobileMenu />
+          </div>
+        </div>
+      </header>
+    </>
   );
 }
