@@ -13,7 +13,7 @@ import { Ornament } from "@/components/XMark";
 import { about, gallery, photos, site } from "@/lib/site";
 
 /* Words for the "every..." line under the hero; set as a quiet serif row. */
-const PROMISES = ["Every hair type", "Every texture", "Every pronoun"] as const;
+const PROMISES = ["Every hair type", "Every texture", "Every age"] as const;
 
 function SectionHead({
   label,
