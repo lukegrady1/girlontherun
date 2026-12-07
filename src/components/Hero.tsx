@@ -1,21 +1,18 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Star } from "@phosphor-icons/react/dist/ssr";
 import { BookButton } from "./BookButton";
 import { OpenNow } from "./OpenNow";
-import { SpinBadge } from "./SpinBadge";
-import { gallery, photos, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 /*
-  Editorial cover. A centered serif headline over a row of three arches:
-  platinum waves, Tam in the middle (tallest), and rose-pink ends.
-  The spinning badge overlaps the middle arch. On phones only the center
-  arch shows, so the cover stays one screen.
+  Editorial cover: a centered serif headline, intro, and book button.
+  The row of three arched photos (and the spinning badge on the middle
+  one) is removed for now; restore it from git history (commit 532c52d).
 */
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <div className="mx-auto max-w-7xl px-4 pt-12 text-center sm:px-6 sm:pt-16">
+      <div className="mx-auto max-w-7xl px-4 pb-16 pt-12 text-center sm:px-6 sm:pb-24 sm:pt-16">
         <OpenNow className="text-muted" />
 
         {/*
@@ -64,27 +61,6 @@ export function Hero() {
         </a>
       </div>
 
-      <div className="relative mx-auto mt-14 grid max-w-6xl grid-cols-1 items-end gap-5 px-4 sm:px-6 md:grid-cols-[1fr_1.25fr_1fr]">
-        <div className="arch relative hidden aspect-[3/4] bg-paper-deep md:block">
-          <Image src={gallery[3].src} alt={`${gallery[3].alt}, by ${site.name} in ${site.address.city}, NJ`} fill priority sizes="22rem" className="object-cover" />
-        </div>
-        <div className="relative">
-          <div className="arch relative mx-auto aspect-[4/5] max-w-sm bg-paper-deep md:aspect-[3/4] md:max-w-none">
-            <Image
-              src={photos.tam.src}
-              alt={`${site.owner}, owner and stylist at ${site.name} hair salon in ${site.address.city}, NJ`}
-              fill
-              priority
-              sizes="(min-width: 768px) 28rem, 90vw"
-              className="object-cover object-bottom"
-            />
-          </div>
-          <SpinBadge className="absolute -top-8 right-2 h-28 w-28 sm:right-[-1.5rem] sm:h-32 sm:w-32" />
-        </div>
-        <div className="arch relative hidden aspect-[3/4] bg-paper-deep md:block">
-          <Image src={gallery[12].src} alt={`${gallery[12].alt}, by ${site.name} in ${site.address.city}, NJ`} fill priority sizes="22rem" className="object-cover" />
-        </div>
-      </div>
     </section>
   );
 }
