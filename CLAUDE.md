@@ -25,7 +25,7 @@ npm run lint
 
 - `src/lib/site.ts` — every business fact: address, phone, hours, the full Vagaro service menu, reviews, photo slots. Change it here and every section follows.
 - `src/components/` — one file per section. `XMark.tsx` is the crossed-arrows X from Tam's logo (bullet, ticker separator, watermark, favicon). `BookButton.tsx` opens Vagaro's services page in a new tab.
-- `src/app/icon.svg` — favicon (red X on black). `opengraph-image.tsx` renders the share card at build.
+- `src/app/icon.svg` — favicon (red X on black). `opengraph-image.png` is the share card (static PNG, 1200×630; alt text in `opengraph-image.alt.txt`).
 
 ## Pages
 
@@ -49,7 +49,7 @@ All from Tam's Vagaro gallery, downloaded at 800px (the largest Vagaro serves) a
 
 - No Google Business Profile Place ID yet: directions and the map search the street address. Add the Place ID in `site.ts` when confirmed.
 - No public email or social links yet (`site.email` is null; legal pages show phone only).
-- Production domain assumed `girlontherun.com`; set `NEXT_PUBLIC_SITE_URL` in Netlify.
+- `girlontherun.com` is currently a parked domain. Absolute URLs (og:image, canonical, sitemap) use `NEXT_PUBLIC_SITE_URL`, else Netlify's `URL`. Only set `NEXT_PUBLIC_SITE_URL` once the domain actually points at this site.
 - "DreadHead" and "HairLingerie" are $0 on Vagaro and show as "Free"; confirm with Tam how she wants them priced.
 
 ## Content rules

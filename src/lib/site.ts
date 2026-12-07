@@ -78,8 +78,15 @@ export function bookHref(): string {
   return site.vagaro.booking;
 }
 
-export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://girlontherun.com";
+/*
+  Absolute origin for canonical URLs, sitemap, robots, Open Graph and JSON-LD.
+  NEXT_PUBLIC_SITE_URL wins; otherwise Netlify's own build-time URL (the
+  site's primary domain), so og:image always points at a host that serves it.
+  Only used server-side, so a non-public env var is fine.
+*/
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || "https://girlontherun.com"
+).replace(/\/$/, "");
 
 /* ------------------------------------------------------------------------
    ABOUT

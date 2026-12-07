@@ -23,9 +23,9 @@ const sans = Instrument_Sans({
   display: "swap",
 });
 
-const title = "GirlOnTheRun | Hair Salon in Shrewsbury, NJ · Cuts, Color & Extensions";
+const title = "GirlOnTheRun | Shrewsbury, NJ Hair Salon & Extensions";
 const description =
-  "tam.i.am’s GirlOnTheRun in Shrewsbury, NJ: haircuts, color, balayage, keratin, extensions, brows, and HairPeace handmade lace clip-ins. Licensed since 2001. Book on Vagaro.";
+  "Haircuts, color, balayage, keratin, extensions and HairPeace lace clip-ins by tam.i.am in Shrewsbury, NJ. Book on Vagaro.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
