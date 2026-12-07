@@ -63,7 +63,7 @@ export const fullAddress = `${site.address.line1}, ${site.address.unit}, ${site.
 export const nav = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about/" },
-  { label: "Menu", href: "/services/" },
+  { label: "Services", href: "/services/" },
   { label: "HairPeace", href: "/hairpeace/" },
   { label: "Gallery", href: "/gallery/" },
   { label: "Visit", href: "/visit/" },

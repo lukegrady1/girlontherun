@@ -6,7 +6,7 @@ import { ServiceMenu } from "@/components/ServiceMenu";
 import { allServices } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Menu & Prices",
+  title: "Services & Prices",
   description:
     "Full GirlOnTheRun price list: haircuts from $40, color, balayage, GK keratin, relaxers, extensions and sew-in wefts, brow lamination, braids, RoseGold, and HairPeace clip-ins. Shrewsbury, NJ.",
   alternates: { canonical: "/services/" },
@@ -16,7 +16,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        index="Menu"
+        index="Services"
         eyebrow={`${allServices.length} services · every price listed`}
         title={
           <>
