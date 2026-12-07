@@ -85,7 +85,7 @@ export function bookHref(): string {
   Only used server-side, so a non-public env var is fine.
 */
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || "https://girlontherun.com"
+  process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || "https://girlonthexrun.com"
 ).replace(/\/$/, "");
 
 /* ------------------------------------------------------------------------

@@ -16,20 +16,15 @@ export function Hero() {
         <OpenNow className="text-muted" />
 
         {/*
-          SEO: the H1 leads with what and where people search for ("hair
-          salon" + "Shrewsbury, NJ") in a small line, then the slogan as the
-          big display type. Both live inside the one H1, so search engines
-          read "Hair Salon & Extensions in Shrewsbury, NJ: Girls run the world."
+          SEO: the H1 is what and where people search for ("hair salon" +
+          "Shrewsbury, NJ"). The slogan below is display type, not a heading.
         */}
-        <h1 className="mt-5">
-          <span className="t-tag block text-red">
-            Hair Salon &amp; Extensions in {site.address.city}, {site.address.state}
-            <span className="sr-only">:</span>
-          </span>{" "}
-          <span className="t-display mx-auto mt-5 block max-w-5xl text-[3.7rem] leading-[0.92] sm:text-8xl lg:text-[8.5rem]">
-            Girls <em className="text-red">run</em> the world.
-          </span>
+        <h1 className="t-tag mt-5 text-red">
+          Hair Salon &amp; Extensions in {site.address.city}, {site.address.state}
         </h1>
+        <p className="t-display mx-auto mt-5 max-w-5xl text-[3.7rem] leading-[0.92] sm:text-8xl lg:text-[8.5rem]">
+          Girls <em className="text-red">run</em> the world.
+        </p>
 
         <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-ink-soft">
           <strong className="font-semibold text-ink">{site.name}</strong> is a private hair suite on

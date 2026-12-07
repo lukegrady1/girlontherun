@@ -1,4 +1,4 @@
-import { allServices, hours, site, siteUrl, visit } from "@/lib/site";
+import { allServices, hours, photos, site, siteUrl, visit } from "@/lib/site";
 
 /*
   LocalBusiness > HairSalon structured data mirroring lib/site.ts. No
@@ -16,7 +16,12 @@ export function JsonLd() {
     slogan: site.tagline,
     url: siteUrl,
     telephone: "+1-732-947-9941",
-    image: `${siteUrl}/opengraph-image`,
+    // The share card plus real photos of the suite and of Tam.
+    image: [
+      `${siteUrl}/opengraph-image.png`,
+      `${siteUrl}${photos.suite.src}`,
+      `${siteUrl}${photos.tam.src}`,
+    ],
     priceRange: `$${Math.min(...paid)} - $${Math.max(...paid)}`,
     currenciesAccepted: "USD",
     paymentAccepted: visit.payment.join(", "),

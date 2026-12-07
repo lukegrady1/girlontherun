@@ -49,7 +49,7 @@ All from Tam's Vagaro gallery, downloaded at 800px (the largest Vagaro serves) a
 
 - No Google Business Profile Place ID yet: directions and the map search the street address. Add the Place ID in `site.ts` when confirmed.
 - No public email or social links yet (`site.email` is null; legal pages show phone only).
-- `girlontherun.com` is currently a parked domain. Absolute URLs (og:image, canonical, sitemap) use `NEXT_PUBLIC_SITE_URL`, else Netlify's `URL`. Only set `NEXT_PUBLIC_SITE_URL` once the domain actually points at this site.
+- Live at **https://girlonthexrun.com** (Netlify; http and www 301 to it). Absolute URLs (og:image, canonical, sitemap, JSON-LD) use `NEXT_PUBLIC_SITE_URL`, else Netlify's `URL`, else `girlonthexrun.com`. `girlontherun.com` (no x) is a parked domain, not this site.
 - "DreadHead" and "HairLingerie" are $0 on Vagaro and show as "Free"; confirm with Tam how she wants them priced.
 
 ## Content rules
