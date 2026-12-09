@@ -9,11 +9,11 @@ import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
 import { Reviews } from "@/components/Reviews";
 import { VisitBlock } from "@/components/VisitBlock";
-import { Ornament } from "@/components/XMark";
+import { LogoMark, Ornament } from "@/components/XMark";
 import { about, gallery, photos, site } from "@/lib/site";
 
 /* Words for the "every..." line under the hero; set as a quiet serif row. */
-const PROMISES = ["Every hair type", "Every texture", "Every age"] as const;
+const PROMISES = ["Every gender", "Every hair type", "Every texture", "Every age"] as const;
 
 function SectionHead({
   label,
@@ -56,10 +56,10 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20">
           <Reveal className="relative order-2 lg:order-1">
             <div className="arch relative mx-auto aspect-[4/5] w-full max-w-md bg-paper-deep">
-              <Image src={photos.tamAlt.src} alt={photos.tamAlt.alt} fill sizes="(min-width: 1024px) 28rem, 90vw" className="object-cover" />
+              <Image src={photos.tam.src} alt={photos.tam.alt} fill sizes="(min-width: 1024px) 28rem, 90vw" className="object-cover object-[50%_25%]" />
             </div>
-            <div className="arch-full absolute -bottom-6 left-2 h-36 w-36 border-[6px] border-paper sm:left-6 sm:h-44 sm:w-44">
-              <Image src={photos.logoSign.src} alt={photos.logoSign.alt} fill sizes="11rem" className="object-cover" />
+            <div className="arch-full absolute -bottom-6 left-2 grid h-36 w-36 place-items-center border-[6px] border-paper bg-white text-ink sm:left-6 sm:h-44 sm:w-44">
+              <LogoMark className="h-[62%] w-[62%]" title={photos.logoSign.alt} />
             </div>
           </Reveal>
           <Reveal delay={100} className="order-1 min-w-0 lg:order-2">

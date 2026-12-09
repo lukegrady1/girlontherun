@@ -8,7 +8,7 @@ import { gallery, photos } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Before-and-afters and finished looks from GirlOnTheRun in Shrewsbury, NJ: balayage, platinum, vivid color, keratin, layered cuts, and bobs.",
+    "Before-and-afters and finished looks from Girl On The Run in Shrewsbury, NJ: balayage, platinum, vivid color, keratin, layered cuts, and bobs.",
   alternates: { canonical: "/gallery/" },
 };
 

@@ -23,13 +23,13 @@ const sans = Instrument_Sans({
   display: "swap",
 });
 
-const title = "GirlOnTheRun | Shrewsbury, NJ Hair Salon & Extensions";
+const title = "Girl On The Run | Shrewsbury, NJ Hair Salon & Extensions";
 const description =
-  "Haircuts, color, balayage, keratin, extensions and HairPeace lace clip-ins by tam.i.am in Shrewsbury, NJ. Book on Vagaro.";
+  "Haircuts, color, balayage, keratin, extensions and HairPeace lace clip-ins by tam.i.am in Shrewsbury, NJ. Every gender welcome. Book on Vagaro.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: title, template: "%s | GirlOnTheRun, Shrewsbury NJ" },
+  title: { default: title, template: "%s | Girl On The Run, Shrewsbury NJ" },
   description,
   alternates: { canonical: "/" },
   openGraph: {
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#3d0b17",
+  themeColor: "#0f0f0f",
   width: "device-width",
   initialScale: 1,
 };

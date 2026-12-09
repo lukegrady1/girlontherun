@@ -17,7 +17,7 @@ export function CtaBand({
     <section className="bg-blush">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 px-4 py-20 text-center sm:px-6 md:flex-row md:text-left">
         <div className="arch-full relative h-36 w-36 shrink-0 border-4 border-paper sm:h-44 sm:w-44">
-          <Image src={photos.tam.src} alt={photos.tam.alt} fill sizes="11rem" className="object-cover object-bottom" />
+          <Image src={photos.tam.src} alt={photos.tam.alt} fill sizes="11rem" className="object-cover object-[50%_30%]" />
         </div>
         <div className="min-w-0 flex-1">
           <h2 className="t-display text-5xl sm:text-6xl">{title}</h2>

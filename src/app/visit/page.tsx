@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHeader } from "@/components/PageHeader";
+import { SocialLinks } from "@/components/SocialLinks";
 import { VisitBlock } from "@/components/VisitBlock";
-import { fullAddress, photos, site, visit } from "@/lib/site";
+import { fullAddress, photos, site, socialLinks, visit } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Visit · Hours & Directions",
-  description: `GirlOnTheRun is at ${fullAddress}. Open 7 days, late nights Friday and Saturday. Free parking, wheelchair accessible, kid friendly.`,
+  description: `Girl On The Run is at ${fullAddress}. Open 7 days, late nights Friday and Saturday. Free parking, wheelchair accessible, kid friendly, all genders welcome.`,
   alternates: { canonical: "/visit/" },
 };
 
@@ -47,6 +48,14 @@ export default function VisitPage() {
               </div>
             ))}
           </dl>
+          {socialLinks().length > 0 && (
+            <div className="mt-16 flex flex-col items-center gap-5 text-center">
+              <p className="t-display text-3xl">
+                Follow <em className="text-red">{site.ownerShort}</em>
+              </p>
+              <SocialLinks />
+            </div>
+          )}
         </div>
       </section>
       <CtaBand title="See you on Broad Street." />

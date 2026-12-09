@@ -10,7 +10,7 @@ import { about, photos, site, visit } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About tam.i.am",
   description:
-    "Meet tam.i.am, licensed cosmetologist since 2001 and creator of GirlOnTheRun and HairPeace lace clip-ins. A private suite on Broad Street in Shrewsbury, NJ.",
+    "Meet tam.i.am, licensed cosmetologist since 2001 and creator of Girl On The Run and HairPeace lace clip-ins. A private suite on Broad Street in Shrewsbury, NJ.",
   alternates: { canonical: "/about/" },
 };
 
@@ -26,7 +26,7 @@ export default function AboutPage() {
           </>
         }
         intro={`Licensed cosmetologist since ${site.since}. Hair artist, seamstress, and the hairdresser some clients have had since they were in a stroller.`}
-        image={{ src: photos.tam.src, alt: photos.tam.alt, position: "object-bottom" }}
+        image={{ src: photos.tam.src, alt: photos.tam.alt, position: "object-[50%_20%]" }}
       />
 
       <section className="py-24 sm:py-32">

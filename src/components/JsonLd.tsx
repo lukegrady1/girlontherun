@@ -1,4 +1,4 @@
-import { allServices, hours, photos, site, siteUrl, visit } from "@/lib/site";
+import { allServices, hours, photos, site, siteUrl, socialLinks, visit } from "@/lib/site";
 
 /*
   LocalBusiness > HairSalon structured data mirroring lib/site.ts. No
@@ -12,7 +12,7 @@ export function JsonLd() {
     "@type": "HairSalon",
     "@id": `${siteUrl}/#salon`,
     name: site.name,
-    alternateName: site.displayName,
+    alternateName: "GirlOnTheRun",
     slogan: site.tagline,
     url: siteUrl,
     telephone: "+1-732-947-9941",
@@ -34,7 +34,7 @@ export function JsonLd() {
       addressCountry: "US",
     },
     hasMap: site.mapsHref,
-    sameAs: [site.vagaro.profile],
+    sameAs: [site.vagaro.profile, ...socialLinks().map((s) => s.href)],
     founder: { "@type": "Person", name: site.owner, jobTitle: "Licensed Cosmetologist" },
     openingHoursSpecification: hours
       .filter((h) => h.open)

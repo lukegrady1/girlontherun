@@ -8,7 +8,7 @@ import { allServices } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Services & Prices",
   description:
-    "Full GirlOnTheRun price list: haircuts from $40, color, balayage, GK keratin, relaxers, extensions and sew-in wefts, brow lamination, braids, RoseGold, and HairPeace clip-ins. Shrewsbury, NJ.",
+    "Full Girl On The Run price list: haircuts from $40, color, balayage, GK keratin, relaxers, extensions and sew-in wefts, brow lamination, braids, RoseGold, and HairPeace clip-ins. Shrewsbury, NJ.",
   alternates: { canonical: "/services/" },
 };
 

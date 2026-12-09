@@ -7,7 +7,7 @@ import { XMark } from "./XMark";
   is repeated elsewhere on the page. Callers position it (absolute).
 */
 export function SpinBadge({
-  text = "Girls run the world · Since 2001 · ",
+  text = "Run for your life · Since 2001 · ",
   className = "",
   tone = "red",
 }: {

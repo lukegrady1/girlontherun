@@ -8,12 +8,13 @@
 */
 
 export const site = {
-  name: "GirlOnTheRun",
-  /* Display form of the name for headings and the logo lockup. */
+  /* Tam's brand name, spaced and capitalized (client revision, 2026-12-08). */
+  name: "Girl On The Run",
   displayName: "Girl On The Run",
   owner: "tam.i.am",
   ownerShort: "Tam",
-  tagline: "Girls run the world.",
+  /* Tam's slogan, her wording and punctuation. */
+  tagline: "Run For Your Life…Not From It",
   since: 2001,
   phone: "(732) 947-9941",
   phoneHref: "tel:+17329479941",
@@ -26,6 +27,15 @@ export const site = {
   },
   /* No public email on Vagaro yet. Legal pages fall back to phone only. */
   email: null as string | null,
+  /*
+    Tam's social accounts. Paste the full profile URLs here; each link
+    (header strip, footer, Visit page, JSON-LD sameAs) appears once its
+    value is set. Set to null to hide one.
+  */
+  social: {
+    instagram: "https://www.instagram.com/girlonxtherun" as string | null,
+    tiktok: "https://www.tiktok.com/@girlonxtherun" as string | null,
+  },
   /* Vagaro's aggregate as shown on the profile, 2026-11-23. */
   rating: { value: "5.0", count: 15, source: "Vagaro" },
   /*
@@ -74,6 +84,14 @@ export const legalNav = [
   { label: "Terms & Conditions", href: "/terms/" },
 ] as const;
 
+/* Social profiles that have a URL set, in display order. */
+export function socialLinks(): { label: "Instagram" | "TikTok"; href: string }[] {
+  const out: { label: "Instagram" | "TikTok"; href: string }[] = [];
+  if (site.social.instagram) out.push({ label: "Instagram", href: site.social.instagram });
+  if (site.social.tiktok) out.push({ label: "TikTok", href: site.social.tiktok });
+  return out;
+}
+
 export function bookHref(): string {
   return site.vagaro.booking;
 }
@@ -95,7 +113,7 @@ export const siteUrl = (
 
 export const about = {
   bio: [
-    "tam.i.am, the creator of GirlOnTheRun, has been a licensed cosmetologist since 2001, providing a comprehensive array of services tailored to meet individual needs. With extensive experience across all hair types and textures, tam.i.am combines hair artistry with seamstressing to introduce an innovative black lace lingerie-inspired clip-in collection called “HairPeace.”",
+    "tam.i.am, the creator of Girl On The Run, has been a licensed cosmetologist since 2001, providing a comprehensive array of services tailored to meet individual needs. With extensive experience across all hair types and textures, tam.i.am combines hair artistry with seamstressing to introduce an innovative black lace lingerie-inspired clip-in collection called “HairPeace.”",
     "This unique offering will soon be available for pre-order, with a patent pending. The mission is to empower girls to run the world, enhancing their confidence and style. Discover the fusion of beauty and creativity that sets tam.i.am apart in the industry.",
   ],
   /* Tam's own line from the HairChat consultation description. */
@@ -135,7 +153,7 @@ export const hoursSummary = "Open 7 days · Late nights Fri & Sat till 9";
 export const visit = {
   parking: "Free parking",
   payment: ["Visa", "MasterCard", "Discover", "American Express", "Debit", "Cash"],
-  amenities: ["WiFi", "Disabled access", "LGBTQIA+ friendly", "Kid friendly"],
+  amenities: ["All genders welcome", "WiFi", "Disabled access", "LGBTQIA+ friendly", "Kid friendly"],
   language: "English",
   financing: "Pay over time with Affirm on Vagaro (orders over $50).",
 } as const;
@@ -348,9 +366,9 @@ export const reviews = [
    ------------------------------------------------------------------------ */
 
 export const photos = {
-  tam: { src: "/images/tam/tam-suite.webp", alt: "Tam in her suite with long, loose brunette waves" },
+  tam: { src: "/images/tam/tam-portrait.webp", alt: "Portrait of Tam with soft blonde waves and red lips" },
   tamAlt: { src: "/images/tam/tam-certified.webp", alt: "Tam smiling in front of a certification banner" },
-  suite: { src: "/images/suite/suite.webp", alt: "Tam’s suite: damask wall, red stool, fiddle-leaf fig, and styling chair" },
+  suite: { src: "/images/suite/suite-wide.webp", alt: "Tam’s suite: damask wall, red stool, fiddle-leaf fig, and styling chair" },
   suiteDetails: [
     { src: "/images/suite/wall.webp", alt: "Red-and-black wall shelves with a vintage dryer hood, mirror, and products" },
     { src: "/images/suite/brow-bar.webp", alt: "The Brow Bar shelf" },
@@ -361,7 +379,7 @@ export const photos = {
   popPeace: { src: "/images/brand/pop-peace.webp", alt: "POP Peace DreadHead in blush pink, worn as a side braid" },
   plates: { src: "/images/brand/plates.webp", alt: "GOXTR spelled out in vintage license-plate letters" },
   inspired: { src: "/images/brand/inspired.webp", alt: "Wall lettering: So many people have inspired me to be nothing like them" },
-  logoSign: { src: "/images/brand/logo-window.webp", alt: "The GirlOnTheRun crossed-arrows logo framed in red roses" },
+  logoSign: { src: "/images/brand/logo-arrows.webp", alt: "The Girl On The Run logo: red crossed arrows around the black letters G, O, T, R" },
   nameplate: { src: "/images/brand/tam-i-am.webp", alt: "Studded red tam.i.am nameplate" },
 } as const;
 

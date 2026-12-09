@@ -1,38 +1,38 @@
 @import "tailwindcss";
 
 /*
-  GirlOnTheRun — "Velvet" direction (branch: different-design)
+  Girl On The Run — "Velvet" layout, red-and-black palette
 
-  The alternate take on Tam's brand. Where the main branch is a black-and-red
-  street poster, this one is a fashion editorial: warm cream paper, deep wine
-  instead of black, Tam's red pushed toward cherry, and a rose blush. Type is
-  Instrument Serif (big, with italics doing the emphasis) over Instrument Sans.
-  Photos sit in arches, buttons are pills, rules are hairlines.
+  Editorial layout (Instrument Serif display with italics doing the emphasis,
+  over Instrument Sans; arched photos, pill buttons, hairline rules) in Tam's
+  brand colors: red and black, from her crossed-arrows logo and the
+  black-and-white damask suite. Clean white paper, true black for dark bands,
+  logo red for accents.
 
-  Token names match the main branch (ink, paper, red, blush...) so shared
-  components keep working; only the values and the type change.
+  Token names are historical (wine, blush) so every component keeps working:
+  "wine" is now black and "blush" is a soft white/grey.
 */
 
 @theme {
-  --color-paper: #f8f1ea;
-  --color-paper-deep: #f0e4da;
-  --color-card: #fffaf6;
-  /* "Ink" is a deep wine-brown here, never pure black. */
-  --color-ink: #2a1016;
-  --color-ink-soft: #4a2e33;
-  --color-muted: #7a5f63;
-  --color-line: #e2d1c7;
+  --color-paper: #fafafa;
+  --color-paper-deep: #efefef;
+  --color-card: #ffffff;
+  --color-ink: #111111;
+  --color-ink-soft: #3a3a3a;
+  --color-muted: #666666;
+  --color-line: #e2e2e2;
 
-  /* Dark sections. */
-  --color-wine: #3d0b17;
-  --color-wine-deep: #2a0710;
+  /* Dark sections: black. */
+  --color-wine: #0f0f0f;
+  --color-wine-deep: #000000;
 
-  /* Cherry. #b3122e on paper is 6.4:1; white on it is 6.9:1. */
-  --color-red: #b3122e;
-  --color-red-deep: #8c0d23;
+  /* Logo red. #d0111e on paper is 5.1:1; white on it is 5.4:1. */
+  --color-red: #d0111e;
+  --color-red-deep: #a10c16;
 
-  --color-blush: #ecd0c8;
-  --color-blush-deep: #dfb5aa;
+  /* Light accent on dark bands, and light grey bands on paper. */
+  --color-blush: #f1f1f1;
+  --color-blush-deep: #d8d8d8;
   --color-gold: #c8a26b;
 
   --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
@@ -124,11 +124,12 @@ body {
     background: var(--color-red-deep);
   }
   .btn-red-on-dark {
-    background: var(--color-blush);
-    color: var(--color-wine);
+    background: var(--color-red);
+    color: #fff;
   }
   .btn-red-on-dark:hover {
     background: #fff;
+    color: var(--color-red);
   }
   .btn-ink {
     background: var(--color-ink);
@@ -149,7 +150,7 @@ body {
   .btn-line-light {
     background: transparent;
     color: var(--color-paper);
-    box-shadow: inset 0 0 0 1px rgb(248 241 234 / 0.5);
+    box-shadow: inset 0 0 0 1px rgb(250 250 250 / 0.5);
   }
   .btn-line-light:hover {
     background: var(--color-paper);
@@ -195,9 +196,9 @@ body {
   .damask {
     background-color: var(--color-wine);
     background-image:
-      radial-gradient(circle at 50% 50%, rgb(236 208 200 / 0.16) 2px, transparent 2.5px),
-      linear-gradient(45deg, transparent 47%, rgb(236 208 200 / 0.07) 48%, rgb(236 208 200 / 0.07) 52%, transparent 53%),
-      linear-gradient(-45deg, transparent 47%, rgb(236 208 200 / 0.07) 48%, rgb(236 208 200 / 0.07) 52%, transparent 53%);
+      radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.16) 2px, transparent 2.5px),
+      linear-gradient(45deg, transparent 47%, rgb(255 255 255 / 0.07) 48%, rgb(255 255 255 / 0.07) 52%, transparent 53%),
+      linear-gradient(-45deg, transparent 47%, rgb(255 255 255 / 0.07) 48%, rgb(255 255 255 / 0.07) 52%, transparent 53%);
     background-size:
       36px 36px,
       36px 36px,

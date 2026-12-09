@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BookButton } from "./BookButton";
+import { SocialLinks } from "./SocialLinks";
 import { Wordmark, XMark } from "./XMark";
 import { fullAddress, hoursSummary, legalNav, nav, site } from "@/lib/site";
 
@@ -27,6 +28,8 @@ export function Footer() {
               A private hair suite in Shrewsbury, New Jersey. Cuts, color, extensions, and
               HairPeace, by {site.owner}.
             </p>
+            <p className="t-display mt-5 text-2xl italic text-paper/90">“{site.tagline}”</p>
+            <SocialLinks light className="mt-5" />
           </div>
           <div>
             <p className="t-tag text-blush/80">Visit</p>
