@@ -5,6 +5,8 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { site, siteUrl } from "@/lib/site";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 
 /*
   Instrument Serif for the editorial display type (with its italic, which
@@ -73,7 +75,9 @@ export default function RootLayout({
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <SiteAnalytics />
       </body>
+      {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
     </html>
   );
 }
