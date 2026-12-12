@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { site } from "@/lib/site";
 
 /*
   Site-wide analytics, mounted once in the layout next to <GoogleAnalytics>.
@@ -8,6 +9,9 @@ import { useEffect } from "react";
   - phone_click: one delegated listener sends a GA4 event for every click on a
     tel: link, wherever it is on the page, so new call buttons are counted
     without touching them.
+  - booking_click: the same listener sends a GA4 event for every click on a
+    link to the Vagaro booking page (every Book button, wherever it sits).
+    The link opens in a new tab, so this page stays open to send it.
   - lead_src: on a visitor's first visit, remembers in localStorage where they
     came from (UTM tags, else the referring site, else "direct") and the page
     they landed on. It is never overwritten, so it keeps the first touch.
@@ -56,13 +60,21 @@ export function SiteAnalytics() {
     saveLeadSource();
 
     function onClick(event: MouseEvent) {
-      const link = (event.target as Element | null)?.closest?.('a[href^="tel:"]') as HTMLAnchorElement | null;
+      const link = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!link) return;
       const gtag = (window as unknown as { gtag?: Gtag }).gtag;
-      gtag?.("event", "phone_click", {
-        link_url: link.href,
-        page_path: window.location.pathname,
-      });
+      if (link.href.startsWith("tel:")) {
+        gtag?.("event", "phone_click", {
+          link_url: link.href,
+          page_path: window.location.pathname,
+        });
+      } else if (link.href.startsWith(site.vagaro.booking)) {
+        gtag?.("event", "booking_click", {
+          link_url: link.href,
+          link_text: (link.textContent ?? "").trim().slice(0, 100),
+          page_path: window.location.pathname,
+        });
+      }
     }
 
     document.addEventListener("click", onClick, true);
